@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>College Management System</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(to right, #1e3c72, #2a5298);
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .container{
+      width:350px;
+      background:white;
+      padding:30px;
+      border-radius:12px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    h2{
+      text-align:center;
+      margin-bottom:20px;
+      color:#1e3c72;
+    }
+
+    .input-box{
+      margin-bottom:15px;
+    }
+
+    .input-box label{
+      display:block;
+      margin-bottom:5px;
+      font-weight:bold;
+    }
+
+    .input-box input{
+      width:100%;
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:6px;
+      outline:none;
+    }
+
+    .btn{
+      width:100%;
+      padding:10px;
+      border:none;
+      background:#1e3c72;
+      color:white;
+      font-size:16px;
+      border-radius:6px;
+      cursor:pointer;
+    }
+
+    .btn:hover{
+      background:#16325c;
+    }
+
+    .dashboard{
+      display:none;
+      text-align:center;
+    }
+
+    .dashboard h3{
+      color:green;
+      margin-bottom:15px;
+    }
+
+    .card{
+      background:#f4f4f4;
+      padding:15px;
+      margin-top:10px;
+      border-radius:8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Login Form -->
+    <div id="loginPage">
+      <h2>Student Login</h2>
+
+      <div class="input-box">
+        <label>Student ID</label>
+        <input type="text" id="studentId" placeholder="Enter Student ID">
+      </div>
+
+      <div class="input-box">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter Password">
+      </div>
+
+      <button class="btn" onclick="login()">Login</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+      <h3>Welcome Student!</h3>
+
+      <div class="card">
+        <h4>Name:</h4>
+        <p>John Doe</p>
+      </div>
+
+      <div class="card">
+        <h4>Department:</h4>
+        <p>Computer Science</p>
+      </div>
+
+      <div class="card">
+        <h4>Attendance:</h4>
+        <p>92%</p>
+      </div>
+
+      <div class="card">
+        <h4>CGPA:</h4>
+        <p>8.7</p>
+      </div>
+
+      <button class="btn" style="margin-top:15px;" onclick="logout()">Logout</button>
+    </div>
+
+  </div>
+
+  <script>
+    function login() {
+      let id = document.getElementById("studentId").value;
+      let pass = document.getElementById("password").value;
+
+      // Simple demo login
+      if(id === "student" && pass === "1234") {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+      } else {
+        alert("Invalid Student ID or Password");
+      }
+    }
+
+    function logout() {
+      document.getElementById("dashboard").style.display = "none";
+      document.getElementById("loginPage").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
